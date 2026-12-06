@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>New Year 2027 Special</title>
+<meta name="description" content="नए साल 2027 की शानदार हिंदी शुभकामनाएं, शायरी और मजेदार चुटकुले दोस्तों के साथ WhatsApp पर शेयर करें।">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#100d09;color:white;font-family:Arial,sans-serif}
+header{text-align:center;padding:35px 15px;background:linear-gradient(135deg,#17110a,#704600,#17110a)}
+h1{color:#ffd66b;font-size:32px}
+header p{color:#ffe8b0}
+nav{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;padding:15px}
+button{background:#d69b27;color:#17100a;border:0;border-radius:25px;padding:12px 18px;font-weight:bold;cursor:pointer}
+main{max-width:850px;margin:auto;padding:15px}
+h2{color:#ffcf61}
+.card{background:#211a11;border:1px solid #8c641f;border-radius:14px;padding:18px;margin:14px 0}
+.message{font-size:18px;line-height:1.7}
+.share{background:#168b48;color:white;margin:8px 5px 0 0}
+.copy{background:#eee;color:#222;margin-top:8px}
+footer{text-align:center;padding:25px;color:#c8b994}
+input{width:100%;padding:13px;border-radius:9px;border:0;margin:10px 0}
+</style>
+</head>
+<body>
+<header>
+<h1>🎉 NEW YEAR 2027 🎉</h1>
+<p>नया साल, नई खुशियाँ और नई उम्मीदें ❤️</p>
+<h2>आप सभी को नववर्ष 2027 की हार्दिक शुभकामनाएँ!</h2>
+</header>
+
+<nav>
+<button onclick="show('wishes')">🎉 बधाई संदेश</button>
+<button onclick="show('shayari')">❤️ शायरी</button>
+<button onclick="show('jokes')">😂 चुटकुले</button>
+</nav>
+
+<main>
+<h2>💌 अपना नाम लिखें</h2>
+<input id="name" placeholder="अपना नाम लिखें">
+<h2 id="heading">🎊 नए साल की शुभकामनाएँ</h2>
+<div id="content"></div>
+</main>
+
+<footer>
+NEW YEAR 2027 SPECIAL<br>
+खुशियाँ बाँटें, प्यार बाँटें ❤️
+</footer>
+
+<script>
+const data={
+wishes:[
+"नया साल आपके जीवन में खुशियाँ, सफलता और प्यार लेकर आए। नववर्ष 2027 की शुभकामनाएँ!",
+"हर दिन हो रोशन, हर सपना हो पूरा। नया साल आपके लिए खुशियों से भरा हो!",
+"पुरानी यादों को संजोकर, नई उम्मीदों के साथ 2027 का स्वागत करें!",
+"आपके घर में सुख, शांति और समृद्धि बनी रहे। हैप्पी न्यू ईयर 2027!"
+],
+shayari:[
+"नई सुबह नई किरण के साथ आए,\nहर खुशी आपके जीवन में मुस्कुराए।\nनया साल मुबारक हो आपको!",
+"खुशियों की बहार हो,\nसपनों का संसार हो,\n2027 आपके लिए शानदार हो!",
+"बीते साल की यादें रहें,\nनए साल में खुशियाँ रहें।"
+],
+jokes:[
+"दोस्त: नए साल पर क्या संकल्प लिया?\nदूसरा: इस साल से पैसे बचाऊँगा!\nदोस्त: पिछले साल भी यही कहा था!\nदूसरा: इसलिए तो इस बार फिर कोशिश करूँगा! 😂",
+"पत्नी: नए साल में क्या बदलोगे?\nपति: अपना कैलेंडर! 😂",
+"दोस्त: नए साल में जिम जाऊँगा!\nदूसरा: पिछले साल वाला जिम अभी भी इंतजार कर रहा है! 😂"
+]
+};
+
+let current='wishes';
+
+function show(type){
+current=type;
+const titles={
+wishes:'🎉 बधाई संदेश',
+shayari:'❤️ हिंदी शायरी',
+jokes:'😂 मजेदार चुटकुले'
+};
+document.getElementById('heading').innerText=titles[type];
+render();
+}
+
+function render(){
+const name=document.getElementById('name').value.trim();
+document.getElementById('content').innerHTML='';
+data[current].forEach((msg)=>{
+const card=document.createElement('div');
+card.className='card';
+const p=document.createElement('div');
+p.className='message';
+p.textContent=msg.replaceAll('आपके',name?name+' के':'आपके');
+const share=document.createElement('button');
+share.className='share';
+share.textContent='WhatsApp शेयर';
+share.onclick=()=>window.open('https://wa.me/?text='+encodeURIComponent(msg+' 🎉 - '+(name||'आपकी ओर से')),'_blank');
+const copy=document.createElement('button');
+copy.className='copy';
+copy.textContent='कॉपी करें';
+copy.onclick=()=>navigator.clipboard.writeText(msg);
+card.append(p,share,copy);
+document.getElementById('content').appendChild(card);
+});
+}
+document.getElementById('name').addEventListener('input',render);
+render();
+</script>
+</body>
+</html>
