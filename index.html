@@ -2,154 +2,348 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NEW YEAR 2027 SPECIAL</title>
-<meta name="description" content="नए साल 2027 की हिंदी शुभकामनाएँ, शायरी और चुटकुले पढ़ें और WhatsApp पर शेयर करें।">
+<meta name="description" content="New Year 2027 Greeting Card बनाएं और WhatsApp पर भेजें।">
+<meta name="theme-color" content="#100d08">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="NEW YEAR 2027 SPECIAL">
+<meta property="og:description" content="अपना नाम लिखें और New Year Greeting Card बनाएं।">
+<meta property="og:image" content="https://YOUR-USERNAME.github.io/NEW-YEAR-2027-ULTIMATE/share-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#100d09;color:#fff;font-family:Arial,sans-serif}
-header{text-align:center;padding:45px 15px;background:linear-gradient(130deg,#17110a,#81520b,#17110a)}
-header h1{color:#ffd66b;font-size:34px}
-header p{line-height:1.7}
-nav{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;padding:18px}
-button{border:0;border-radius:25px;padding:12px 18px;font-weight:bold;cursor:pointer}
-nav button,.mainbtn{background:#d69b27;color:#17100a}
-main{max-width:850px;margin:auto;padding:15px}
-h2{color:#ffd66b}
-input{width:100%;padding:14px;border:0;border-radius:9px;margin:8px 0;background:#fff;color:#222}
-.card{background:#211a11;border:1px solid #8c641f;border-radius:14px;padding:18px;margin:14px 0}
-.message{white-space:pre-line;font-size:18px;line-height:1.8}
-.share{background:#168b48;color:white;margin:12px 7px 0 0}
-.copy{background:#eee;color:#222}
-footer{text-align:center;padding:25px 12px;background:#1c160e;line-height:2}
-footer a{color:#ffd66b;text-decoration:none;margin:5px}
-footer a:hover{text-decoration:underline}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#100d08;color:white;line-height:1.6}
+header{text-align:center;padding:35px 15px;background:linear-gradient(135deg,#100d08,#704600,#100d08);border-bottom:2px solid #e8b84c}
+header h1{color:#ffda79;font-size:30px}
+nav{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;padding:13px;background:#21180d;position:sticky;top:0;z-index:5}
+button{cursor:pointer;border:0;border-radius:8px;padding:11px 15px;font-size:14px;font-weight:bold;margin:4px}
+nav button,.mainbtn{background:linear-gradient(135deg,#ffdc80,#d69b27);color:#241600}
+.share{background:#168b48;color:white}
+.container{width:94%;max-width:850px;margin:20px auto}
+.hero,.card,.greeting-builder{background:#21180d;border:1px solid #b88932;border-radius:14px;padding:18px;margin:18px 0}
+.hero{text-align:center;background:linear-gradient(135deg,#2b1c08,#684300)}
+h2,h3{color:#ffd66b}
+input,textarea{width:100%;padding:13px;border:1px solid #d69b27;border-radius:9px;background:white;color:#111;font-size:16px;margin:10px 0}
+textarea{min-height:110px;resize:vertical}
+.section-title{margin:25px 0 12px;color:#ffd66b}
+.message{white-space:pre-line;margin:10px 0}
+#cardCanvas{display:block;width:100%;height:auto;border-radius:12px;margin:15px 0;background:#17100a}
+.small{font-size:13px;color:#d8c9a7}
+footer{text-align:center;padding:25px 12px;background:#21180d;margin-top:30px;border-top:1px solid #b88932}
+footer a{color:#ffd66b;margin:6px;display:inline-block;text-decoration:none}
+@media(max-width:500px){header h1{font-size:24px}nav button{font-size:12px;padding:9px}}
 </style>
 </head>
 <body>
 
 <header>
 <h1>🎉 NEW YEAR 2027 🎉</h1>
-<p>नई उम्मीदें • नई खुशियाँ • नया साल</p>
-<h2>आप सभी को नववर्ष 2027 की हार्दिक शुभकामनाएँ ❤️</h2>
-<p>अपने दोस्तों और परिवार के साथ खुशियाँ शेयर करें!</p>
+<p>नया साल नई खुशियाँ और नई उम्मीदें लेकर आए</p>
 </header>
 
 <nav>
-<button onclick="show('wishes')">🎉 बधाई संदेश</button>
-<button onclick="show('shayari')">❤️ शायरी</button>
-<button onclick="show('jokes')">😂 चुटकुले</button>
+<button onclick="showSection('wishes')">शुभकामनाएँ</button>
+<button onclick="showSection('shayari')">शायरी</button>
+<button onclick="showSection('jokes')">मजेदार संदेश</button>
+<button onclick="goToCard()">Greeting फोटो</button>
 </nav>
 
-<main>
-<h2>💌 अपना नाम लिखें</h2>
-<input id="name" placeholder="अपना नाम लिखें">
+<main class="container">
 
-<input id="search" placeholder="🔍 संदेश खोजें..." oninput="render()">
+<section class="hero">
+<h2>✨ Happy New Year 2027 ✨</h2>
+<p>अपना नाम लिखें और शुभकामना बनाएँ।</p>
+<input id="name" type="text" maxlength="40" placeholder="अपना नाम लिखें">
+<button class="mainbtn" onclick="makeGreeting()">मेरी शुभकामना बनाएँ</button>
+<p id="personalGreeting"></p>
+</section>
 
-<h2 id="heading">🎊 नए साल की शुभकामनाएँ</h2>
+<h2 class="section-title" id="listTitle">🎊 नए साल की शुभकामनाएँ</h2>
+<input id="search" type="search" placeholder="🔍 संदेश खोजें..." oninput="render()">
 <div id="content"></div>
+
+<section class="greeting-builder" id="greetingBuilder">
+<h2>🎁 अपना Greeting Card बनाएँ</h2>
+<p>अपना नाम और संदेश लिखकर Greeting फोटो तैयार करें।</p>
+<textarea id="cardMessage">🎉 नववर्ष 2027 की हार्दिक शुभकामनाएँ! आपका जीवन खुशियों, सफलता और प्रेम से भर जाए।</textarea>
+<button class="mainbtn" onclick="drawGreetingCard()">🎨 फोटो बनाएँ</button>
+<canvas id="cardCanvas" width="1200" height="630"></canvas>
+<button class="mainbtn" onclick="downloadGreetingCard()">📥 फोटो डाउनलोड करें</button>
+<button class="share" onclick="shareGreetingCard()">📲 फोटो WhatsApp पर शेयर करें</button>
+<p class="small">यदि फोटो और संदेश साथ शेयर न हों, तो फोटो डाउनलोड करके WhatsApp में अटैच करें।</p>
+</section>
+
+<section class="card">
+<h3>🔗 वेबसाइट दोस्तों को भेजें</h3>
+<p>अपने दोस्तों को यह वेबसाइट भेजें ताकि वे भी अपना Greeting Card बना सकें।</p>
+<button class="share" onclick="shareWebsite()">WhatsApp पर वेबसाइट भेजें</button>
+<button class="mainbtn" onclick="copyWebsiteLink()">लिंक कॉपी करें</button>
+</section>
+
 </main>
 
 <footer>
-<h2>NEW YEAR 2027 SPECIAL</h2>
-<p>खुशियाँ बाँटें और अपने दोस्तों को शुभकामनाएँ भेजें ❤️</p>
-<a href="index.html">Home</a> |
-<a href="about.html">About Us</a> |
-<a href="privacy.html">Privacy Policy</a> |
-<a href="terms.html">Terms & Conditions</a> |
+<p>✨ NEW YEAR 2027 SPECIAL ✨</p>
+<p>Made with Love ❤️</p>
+<a href="index.html">Home</a>
+<a href="about.html">About Us</a>
+<a href="privacy.html">Privacy Policy</a>
+<a href="terms.html">Terms</a>
 <a href="contact.html">Contact Us</a>
-<p>© 2027 NEW YEAR 2027 SPECIAL</p>
 </footer>
 
 <script>
 const data={
 wishes:[
-"नया साल आपके जीवन में खुशियाँ, सफलता और प्यार लेकर आए। नववर्ष 2027 की शुभकामनाएँ!",
-"हर दिन हो रोशन, हर सपना हो पूरा। नया साल आपके लिए खुशियों से भरा हो!",
-"पुरानी यादों को संजोकर, नई उम्मीदों के साथ 2027 का स्वागत करें!",
-"आपके घर में सुख, शांति और समृद्धि बनी रहे। हैप्पी न्यू ईयर 2027!",
-"नया साल आपके जीवन में नई रोशनी और नई कामयाबी लेकर आए!",
-"आपकी हर सुबह खूबसूरत हो और हर शाम खुशियों से भरी हो!"
+"आपको और आपके परिवार को नववर्ष 2027 की हार्दिक शुभकामनाएँ।",
+"नया साल आपके जीवन में खुशियाँ और सफलता लेकर आए।",
+"आपकी हर इच्छा पूरी हो और हर दिन खुशियों से भरा रहे।",
+"नववर्ष 2027 आपके लिए नई उम्मीदों का संदेश लेकर आए।",
+"आपका जीवन प्यार, सम्मान और खुशियों से रोशन रहे।",
+"इस नए साल में आपके सारे सपने पूरे हों।",
+"आपके घर में सुख, शांति और समृद्धि बनी रहे।",
+"हर सुबह आपके लिए एक नई खुशी लेकर आए।",
+"नया साल आपके परिवार के लिए मंगलमय हो।",
+"आपकी जिंदगी में सफलता के नए रास्ते खुलें।",
+"आपके जीवन में हमेशा मुस्कान बनी रहे।",
+"नया साल आपके लिए ढेर सारी खुशियाँ लाए।"
 ],
 shayari:[
-"नई सुबह नई किरण के साथ आए,\nहर खुशी आपके जीवन में मुस्कुराए।\nनया साल मुबारक हो आपको!",
-"खुशियों की बहार हो,\nसपनों का संसार हो,\n2027 आपके लिए शानदार हो!",
-"बीते साल की यादें रहें,\nनए साल में खुशियाँ रहें।",
-"फूलों की तरह महकता रहे जीवन आपका,\nखुशियों से भरा रहे हर पल आपका।"
+"नया साल आए बनकर उजाला,\nखुल जाए आपकी किस्मत का ताला।",
+"फूल खिलें जीवन में हजार,\nमुबारक हो आपको नया साल बार-बार।",
+"हर दिन हो खुशियों की सौगात,\nनया साल लाए नई शुरुआत।",
+"पुराने गम को भूल जाइए,\nनई खुशियों को गले लगाइए।",
+"सपनों की नई उड़ान हो,\nहर दिन आपका शानदार हो।",
+"सितारों की तरह चमकते रहो,\nनए साल में आगे बढ़ते रहो।",
+"खुशियों की बरसात हो,\nआपके जीवन में नई शुरुआत हो।"
 ],
 jokes:[
-"दोस्त: नए साल पर क्या संकल्प लिया?\nदूसरा: इस साल से पैसे बचाऊँगा!\nदोस्त: पिछले साल भी यही कहा था!\nदूसरा: इसलिए तो इस बार फिर कोशिश करूँगा! 😂",
-"पत्नी: नए साल में क्या बदलोगे?\nपति: अपना कैलेंडर! 😂",
-"दोस्त: नए साल में जिम जाऊँगा!\nदूसरा: पिछले साल वाला जिम अभी भी इंतजार कर रहा है! 😂",
-"टीचर: नए साल में क्या नया करोगे?\nबच्चा: होमवर्क को अगले साल पर नहीं छोड़ूँगा! 😂"
+"नया साल आ गया, लेकिन मोबाइल की बैटरी अभी भी जल्दी खत्म होती है! 😂",
+"नया साल, नया कैलेंडर, लेकिन अलार्म बंद करने की आदत वही पुरानी! 😄",
+"इस साल पढ़ाई भी करेंगे और मोबाइल भी चलाएँगे... ऐसा हर साल सोचते हैं! 😂",
+"नया साल मुबारक! इस बार पुराने बहाने नए पैक में आएँगे! 😜",
+"नया साल आ गया, अब जिम जाने का प्लान अगले सोमवार से! 🤣",
+"कैलेंडर बदल गया, लेकिन Wi-Fi का पासवर्ड वही पुराना है! 😆"
 ]
 };
 
-let current='wishes';
+let currentSection="wishes";
 
-function show(type){
-current=type;
+function showSection(section){
+currentSection=section;
+document.getElementById("search").value="";
 const titles={
-wishes:'🎉 बधाई संदेश',
-shayari:'❤️ हिंदी शायरी',
-jokes:'😂 मजेदार चुटकुले'
+wishes:"🎊 नए साल की शुभकामनाएँ",
+shayari:"❤️ नए साल की शायरी",
+jokes:"😂 मजेदार संदेश"
 };
-document.getElementById('heading').textContent=titles[type];
+document.getElementById("listTitle").textContent=titles[section];
 render();
+document.getElementById("listTitle").scrollIntoView({behavior:"smooth"});
 }
 
 function render(){
-const name=document.getElementById('name').value.trim();
-const query=document.getElementById('search').value.toLowerCase();
-const content=document.getElementById('content');
-content.innerHTML='';
+const query=document.getElementById("search").value.toLowerCase();
+const items=data[currentSection]||[];
+const content=document.getElementById("content");
+content.innerHTML="";
+const filtered=items.filter(item=>item.toLowerCase().includes(query));
 
-const messages=data[current].filter(msg=>msg.toLowerCase().includes(query));
-
-messages.forEach(msg=>{
-const card=document.createElement('div');
-card.className='card';
-
-const p=document.createElement('div');
-p.className='message';
-p.textContent=msg;
-
-const personal=document.createElement('p');
-personal.textContent=name?'❤️ शुभकामनाएँ - '+name:'';
-
-const share=document.createElement('button');
-share.className='share';
-share.textContent='WhatsApp शेयर';
-share.onclick=()=>{
-const text=msg+'\n\n❤️ '+(name||'आपकी ओर से')+
-'\nNEW YEAR 2027 SPECIAL';
-window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank');
-};
-
-const copy=document.createElement('button');
-copy.className='copy';
-copy.textContent='कॉपी करें';
-copy.onclick=async()=>{
-try{
-await navigator.clipboard.writeText(msg);
-copy.textContent='कॉपी हो गया ✓';
-}catch(e){
-copy.textContent='कॉपी नहीं हुआ';
+if(filtered.length===0){
+content.innerHTML="<div class='card'>कोई संदेश नहीं मिला।</div>";
+return;
 }
-};
 
-card.append(p,personal,share,copy);
+filtered.forEach((item,index)=>{
+const card=document.createElement("div");
+card.className="card";
+const heading=document.createElement("h3");
+heading.textContent="संदेश "+(index+1);
+const paragraph=document.createElement("p");
+paragraph.className="message";
+paragraph.textContent=item;
+const copy=document.createElement("button");
+copy.className="mainbtn";
+copy.textContent="📋 कॉपी करें";
+copy.onclick=()=>copyText(item);
+const share=document.createElement("button");
+share.className="share";
+share.textContent="WhatsApp शेयर";
+share.onclick=()=>shareText(item);
+card.append(heading,paragraph,copy,share);
 content.appendChild(card);
 });
+}
 
-if(messages.length===0){
-content.textContent='कोई संदेश नहीं मिला। दूसरा शब्द खोजें।';
+function getName(){
+return document.getElementById("name").value.trim()||"आपका दोस्त";
+}
+
+function makeGreeting(){
+const name=getName();
+const message="🎉 प्रिय "+name+" जी, आपको और आपके परिवार को नववर्ष 2027 की हार्दिक शुभकामनाएँ! आपका जीवन खुशियों से भर जाए। ❤️";
+document.getElementById("personalGreeting").textContent=message;
+document.getElementById("cardMessage").value=message;
+drawGreetingCard();
+}
+
+function goToCard(){
+document.getElementById("greetingBuilder").scrollIntoView({behavior:"smooth"});
+}
+
+function copyText(text){
+if(navigator.clipboard && window.isSecureContext){
+navigator.clipboard.writeText(text).then(()=>alert("संदेश कॉपी हो गया!")).catch(()=>fallbackCopy(text));
+}else{
+fallbackCopy(text);
 }
 }
 
-document.getElementById('name').addEventListener('input',render);
+function fallbackCopy(text){
+const area=document.createElement("textarea");
+area.value=text;
+document.body.appendChild(area);
+area.select();
+try{
+document.execCommand("copy");
+alert("कॉपी हो गया!");
+}catch(e){
+alert("कॉपी नहीं हो पाया।");
+}
+area.remove();
+}
+
+function shareText(text){
+const link=websiteLink();
+const fullText=text+"\n\n🎉 अपना Greeting Card बनाएँ:\n"+link;
+window.open("https://wa.me/?text="+encodeURIComponent(fullText),"_blank");
+}
+
+function websiteLink(){
+return window.location.href.split("#")[0];
+}
+
+function shareWebsite(){
+const text="🎉 Happy New Year 2027!\nअपना Greeting Card बनाएँ और दोस्तों को शुभकामनाएँ भेजें:\n"+websiteLink();
+window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank");
+}
+
+function copyWebsiteLink(){
+copyText(websiteLink());
+}
+
+function drawGreetingCard(){
+const canvas=document.getElementById("cardCanvas");
+const ctx=canvas.getContext("2d");
+const name=getName();
+const message=document.getElementById("cardMessage").value.trim();
+
+const gradient=ctx.createLinearGradient(0,0,1200,630);
+gradient.addColorStop(0,"#100d08");
+gradient.addColorStop(0.5,"#704600");
+gradient.addColorStop(1,"#100d08");
+ctx.fillStyle=gradient;
+ctx.fillRect(0,0,1200,630);
+
+ctx.strokeStyle="#ffd66b";
+ctx.lineWidth=8;
+ctx.strokeRect(25,25,1150,580);
+
+ctx.textAlign="center";
+ctx.fillStyle="#ffd66b";
+ctx.font="bold 75px sans-serif";
+ctx.fillText("HAPPY NEW YEAR",600,135);
+ctx.font="bold 125px sans-serif";
+ctx.fillText("2027",600,265);
+
+ctx.fillStyle="#ffffff";
+ctx.font="bold 34px sans-serif";
+
+const words=message.split("");
+let line="";
+let lines=[];
+for(const char of words){
+const test=line+char;
+if(ctx.measureText(test).width>980 && line){
+lines.push(line);
+line=char;
+}else{
+line=test;
+}
+}
+if(line)lines.push(line);
+
+const shown=lines.slice(0,3);
+let y=365-(shown.length-1)*22;
+shown.forEach(text=>{
+ctx.fillText(text,600,y);
+y+=48;
+});
+
+ctx.fillStyle="#ffd66b";
+ctx.font="bold 35px sans-serif";
+ctx.fillText("❤️ शुभकामनाएँ: "+name,600,545);
+ctx.fillStyle="#ffffff";
+ctx.font="22px sans-serif";
+ctx.fillText("NEW YEAR 2027 SPECIAL",600,585);
+}
+
+function downloadGreetingCard(){
+drawGreetingCard();
+const canvas=document.getElementById("cardCanvas");
+const link=document.createElement("a");
+link.download="New-Year-2027-Greeting.png";
+link.href=canvas.toDataURL("image/png");
+link.click();
+}
+
+async function shareGreetingCard(){
+drawGreetingCard();
+const canvas=document.getElementById("cardCanvas");
+const name=getName();
+const message=document.getElementById("cardMessage").value.trim();
+const link=websiteLink();
+
+const shareTextContent=
+"🎉 NEW YEAR 2027 🎉\n"+
+message+
+"\n❤️ शुभकामनाएँ: "+name+
+"\n\nअपना Greeting Card यहाँ बनाएँ:\n"+link;
+
+canvas.toBlob(async(blob)=>{
+if(!blob){
+alert("फोटो बनाने में समस्या हुई।");
+return;
+}
+
+const file=new File([blob],"New-Year-2027.png",{type:"image/png"});
+
+if(navigator.share && navigator.canShare && navigator.canShare({files:[file]})){
+try{
+await navigator.share({
+files:[file],
+title:"New Year 2027 Greeting",
+text:shareTextContent
+});
+}catch(error){
+if(error.name!=="AbortError"){
+alert("शेयर नहीं हो पाया। फोटो डाउनलोड करके WhatsApp पर भेजें।");
+}
+}
+}else{
+downloadGreetingCard();
+window.open("https://wa.me/?text="+encodeURIComponent(shareTextContent),"_blank");
+alert("फोटो डाउनलोड हो गई है। WhatsApp में फोटो अटैच करके भेजें।");
+}
+},"image/png");
+}
+
 render();
+drawGreetingCard();
 </script>
+
 </body>
 </html>
